@@ -1,0 +1,322 @@
+/* src/styles/App.css */
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(124, 92, 255, 0.25), transparent 60%),
+    radial-gradient(900px 500px at 80% 20%, rgba(45, 212, 191, 0.18), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+  padding: 18px 0 40px;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 22, 0.75);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  box-shadow: var(--shadow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.nav-links a.active {
+  border-color: rgba(124, 92, 255, 0.55);
+  background: rgba(124, 92, 255, 0.12);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 700;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.btn-primary {
+  border-color: rgba(124, 92, 255, 0.5);
+  background: rgba(124, 92, 255, 0.18);
+}
+
+.btn-danger {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 12px 12px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.products-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.product-card {
+  overflow: hidden;
+  transition: transform 0.2s, background 0.2s, border 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(124, 92, 255, 0.45);
+  background: rgba(124, 92, 255, 0.08);
+}
+
+.product-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hr {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: 12px 0;
+}
+/* Navbar Icons */
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: 0.2s;
+}
+
+.nav-ico svg {
+  font-size: 16px;
+}
+
+.nav-links a:hover .nav-ico {
+  transform: translateY(-1px) rotate(-2deg);
+  background: rgba(124, 92, 255, 0.12);
+  border-color: rgba(124, 92, 255, 0.35);
+}
+
+.nav-links a.active .nav-ico {
+  background: rgba(124, 92, 255, 0.18);
+  border-color: rgba(124, 92, 255, 0.40);
+}
+/* ===== Home: Hero glow background (keeps your style) ===== */
+.home-hero {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: -40px;
+  background:
+    radial-gradient(600px 260px at 20% 20%, rgba(124, 92, 255, 0.24), transparent 60%),
+    radial-gradient(600px 260px at 80% 30%, rgba(45, 212, 191, 0.18), transparent 60%);
+  filter: blur(2px);
+}
+
+/* ===== Home: Feature cards with BIG ICON + colorful glow ===== */
+.home-feature {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, background 0.2s, border 0.2s, box-shadow 0.2s;
+}
+
+.home-feature::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  opacity: 0;
+  transition: 0.25s;
+  filter: blur(2px);
+}
+
+/* TOP row */
+.home-feature__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* BIG ICON */
+.home-feature__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.30);
+  transition: 0.25s;
+}
+
+.home-feature__icon svg {
+  font-size: 30px;
+}
+
+/* Hover animation */
+.home-feature:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(124, 92, 255, 0.45);
+  background: rgba(124, 92, 255, 0.08);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+}
+
+.home-feature:hover::before {
+  opacity: 1;
+}
+
+.home-feature:hover .home-feature__icon {
+  transform: translateY(-2px) rotate(-4deg) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Color tones (glow background per card) ===== */
+.home-feature--purple::before {
+  background: radial-gradient(circle at 25% 20%, rgba(124, 92, 255, 0.35), transparent 55%);
+}
+.home-feature--teal::before {
+  background: radial-gradient(circle at 25% 20%, rgba(45, 212, 191, 0.30), transparent 55%);
+}
+.home-feature--blue::before {
+  background: radial-gradient(circle at 25% 20%, rgba(59, 130, 246, 0.28), transparent 55%);
+}
+.home-feature--pink::before {
+  background: radial-gradient(circle at 25% 20%, rgba(236, 72, 153, 0.26), transparent 55%);
+}
+
+/* Make the icon background also match the tone a bit */
+.home-feature--purple .home-feature__icon { background: rgba(124, 92, 255, 0.12); }
+.home-feature--teal .home-feature__icon { background: rgba(45, 212, 191, 0.10); }
+.home-feature--blue .home-feature__icon { background: rgba(59, 130, 246, 0.10); }
+.home-feature--pink .home-feature__icon { background: rgba(236, 72, 153, 0.10); }
